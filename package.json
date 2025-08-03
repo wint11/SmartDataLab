@@ -1,0 +1,32 @@
+{
+  "name": "automated-dataset-analysis-tool",
+  "version": "1.0.0",
+  "description": "自动化数据集测试分析工具",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "http-server . -p 8080 -o",
+    "dev": "http-server . -p 8080 -o",
+    "build": "echo 'Build process not configured yet'",
+    "test": "echo 'Tests not configured yet'",
+    "lint": "eslint src/js/**/*.js",
+    "format": "prettier --write src/**/*.{js,css,html}"
+  },
+  "keywords": [
+    "dataset",
+    "analysis",
+    "automation",
+    "testing",
+    "data-visualization"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.0.0",
+    "axios": "^1.0.0"
+  }
+}

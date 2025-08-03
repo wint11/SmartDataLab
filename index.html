@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="自动化数据集测试分析工具">
+    <meta name="keywords" content="数据集,分析,自动化,测试">
+    <title>自动化数据集测试分析工具</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="src/css/reset.css">
+    <link rel="stylesheet" href="src/css/variables.css">
+    <link rel="stylesheet" href="src/css/components.css">
+    <link rel="stylesheet" href="src/css/layout.css">
+    <link rel="stylesheet" href="src/css/main.css">
+    <link rel="stylesheet" href="src/css/field-mapper.css">
+    <link rel="stylesheet" href="src/css/preview-modal.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">数据集分析工具</h1>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#dashboard" class="nav-link active">仪表板</a></li>
+                        <li class="nav-item"><a href="#upload" class="nav-link">数据上传</a></li>
+                        <li class="nav-item"><a href="#analysis" class="nav-link">数据分析</a></li>
+                        <li class="nav-item"><a href="#reports" class="nav-link">报告</a></li>
+                        <li class="nav-item"><a href="#settings" class="nav-link">设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                
+                <!-- 统计卡片 -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10,9 9,9 8,9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-number" id="dataset-count" data-stat="total-datasets">0</div>
+                        <div class="stat-label">数据集总数</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-number" id="task-count" data-stat="analysis-count">0</div>
+                        <div class="stat-label">分析任务</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-number" id="success-rate" data-stat="success-rate">0%</div>
+                        <div class="stat-label">成功率</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12,6 12,12 16,14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-number" id="avg-time" data-stat="avg-process-time">0s</div>
+                        <div class="stat-label">平均处理时间</div>
+                    </div>
+                    
+                    <div class="stat-card storage-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-number" id="storage-usage" data-stat="storage-usage">0%</div>
+                        <div class="stat-label">存储使用率</div>
+                        <div class="storage-details">
+                            <div class="storage-size" id="storage-size">0 KB / 5 MB</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 主要内容卡片 -->
+                <div class="dashboard-grid">
+                    <div class="card dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+                                </svg>
+                                最近活动
+                            </h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="activity-list" id="recent-activities">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">欢迎使用数据分析工具</div>
+                                        <div class="activity-time">刚刚</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                                快速操作
+                            </h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="quick-actions">
+                                <button class="btn btn-primary quick-action-btn" onclick="app.components.navigation.navigateTo('upload')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7,10 12,15 17,10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    上传数据
+                                </button>
+                                <button class="btn btn-secondary quick-action-btn" onclick="app.components.navigation.navigateTo('analysis')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                    开始分析
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload" class="section">
+                <div class="upload-area">
+                    <div class="upload-zone" id="upload-zone">
+                        <p>拖拽文件到此处或点击选择文件</p>
+                        <input type="file" id="file-input" multiple accept=".txt,.csv,.json,.xlsx">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section id="analysis" class="section">
+                <div class="analysis-container">
+                    <!-- 文件选择区域 -->
+                    <div class="file-selection-area">
+                        <h3>选择要分析的文件</h3>
+                        <div id="file-selection-list" class="file-selection-list">
+                            <!-- 可选择的文件列表将在这里显示 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 分析类型选择 -->
+                    <div class="analysis-types-area">
+                        <h3>选择分析类型</h3>
+                        <div id="analysis-types" class="analysis-types">
+                            <!-- 分析类型选项将在这里显示 -->
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-controls">
+                        <button class="btn btn-primary start-analysis-btn" id="start-analysis">开始分析</button>
+                        <button class="btn btn-secondary" id="export-results">导出结果</button>
+                    </div>
+                    <div class="analysis-results" id="analysis-results">
+                        <!-- 分析结果将在这里显示 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="reports-container">
+                    <div class="reports-list" id="reports-list">
+                        <!-- 报告列表将在这里显示 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="settings-container">
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label for="theme-select">主题</label>
+                            <select id="theme-select" class="form-control">
+                                <option value="light">浅色</option>
+                                <option value="dark">深色</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="language-select">语言</label>
+                            <select id="language-select" class="form-control">
+                                <option value="zh-CN">中文</option>
+                                <option value="en-US">English</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 自动化数据集测试分析工具. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>处理中...</p>
+    </div>
+
+    <!-- 应用加载状态 -->
+    <div id="app-loading" class="loading-overlay" style="display: flex;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>正在加载应用程序...</p>
+        </div>
+    </div>
+    
+    <!-- 提示信息容器 -->
+    <div id="alerts-container" class="alerts-container"></div>
+
+    <!-- JavaScript Files -->
+    <script src="src/js/utils/constants.js"></script>
+    <script src="src/js/utils/helpers.js"></script>
+    <script src="src/js/utils/api.js"></script>
+    <script src="src/js/components/navigation.js"></script>
+    <script src="src/js/components/field-mapper.js"></script>
+    <script src="src/js/components/upload.js"></script>
+    <script src="src/js/components/analysis.js"></script>
+    <script src="src/js/components/report.js"></script>
+    <script src="src/js/components/settings.js"></script>
+    <script src="src/js/dashboard.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
